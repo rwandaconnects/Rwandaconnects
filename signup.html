@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Job Connects | Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #064e3b; --accent: #f59e0b; --text: #0f172a; --muted: #64748b; --error: #ef4444; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background: #f8fafc; 
+            background-image: radial-gradient(circle at 2px 2px, #e2e8f0 1px, transparent 0);
+            background-size: 40px 40px;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
+        }
+
+        .card { 
+            background: white; padding: 40px; border-radius: 24px; width: 100%; max-width: 480px; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo { color: var(--primary); font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; display: block; }
+        h2 { font-size: 1.75rem; color: var(--text); margin-bottom: 8px; }
+        p.subtitle { color: var(--muted); margin-bottom: 32px; font-size: 0.95rem; }
+
+        .input-group { text-align: left; margin-bottom: 20px; position: relative; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.85rem; color: var(--text); }
+        
+        input { 
+            width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 12px; 
+            font-size: 1rem; transition: all 0.2s; background: #fdfdfd;
+        }
+        input:focus { border-color: var(--primary); outline: none; background: white; box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.1); }
+
+        .btn { 
+            width: 100%; padding: 16px; background: var(--primary); color: white; border: none; 
+            border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1rem;
+            transition: transform 0.1s, background 0.2s; margin-top: 10px;
+        }
+        .btn:hover { background: #053f30; }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { background: var(--muted); cursor: not-allowed; }
+
+        .footer-link { margin-top: 24px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+        .footer-link a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <span class="logo">Job Connects</span>
+        <h2>Create Account</h2>
+        <p class="subtitle">Start your professional journey in Rwanda today.</p>
+
+        <form id="signupForm">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn" id="submitBtn">Create Account</button>
+        </form>
+
+        <div class="footer-link">
+            Already have an account? <a href="login.html">Log In</a>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8jRjTzDqOf-wp_EREY-Cnd4COwk2gHjs",
+            authDomain: "job-connects-186ab.firebaseapp.com",
+            projectId: "job-connects-186ab",
+            storageBucket: "job-connects-186ab.firebasestorage.app",
+            messagingSenderId: "962445793102",
+            appId: "1:962445793102:web:65cb686d13d9c2f517701f",
+            measurementId: "G-PY4M2X2EW1"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const btn = document.getElementById('submitBtn');
+
+            if (password !== confirmPass) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Creating Account...";
+
+            auth.createUserWithEmailAndPassword(email, password)
+                .then(() => {
+                    alert("Account created successfully!");
+                    window.location.href = "login.html";
+                })
+                .catch((error) => {
+                    alert(error.message);
+                    btn.disabled = false;
+                    btn.innerText = "Create Account";
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | Job Connects Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #064e3b; --bg: #f8fafc; --text: #0f172a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: var(--text); }
+
+        nav { padding: 15px 8%; background: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-weight: 800; color: var(--primary); text-decoration: none; font-size: 1.2rem; }
+
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        
+        h2 { margin-bottom: 20px; color: var(--primary); font-size: 1.5rem; }
+        .setting-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #f1f5f9; }
+        .setting-item:last-child { border-bottom: none; }
+        
+        .label-group p { font-size: 0.85rem; color: #64748b; }
+        .label-group label { font-weight: 700; display: block; }
+
+        /* Modern Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .btn-save { background: var(--primary); color: white; padding: 12px 25px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">Job Connects</a>
+        <a href="index.html" style="text-decoration:none; font-weight:600; color:#64748b;">Back to Jobs</a>
+    </nav>
+
+    <div class="container">
+        <h2>Account Settings</h2>
+
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">Personal Info</h3>
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; margin-bottom:5px; font-size:0.8rem; font-weight:700;">Full Name</label>
+                <input type="text" value="User Name" style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:10px;">
+            </div>
+            <div>
+                <label style="display:block; margin-bottom:5px; font-size:0.8rem; font-weight:700;">Email Address</label>
+                <input type="email" value="user@example.com" style="width:100%; padding:12px; border:1px solid #e2e8f0; border-radius:10px;">
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 15px;">Notifications</h3>
+            
+            <div class="setting-item">
+                <div class="label-group">
+                    <label>Email Alerts</label>
+                    <p>Get notified when new jobs are posted</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="label-group">
+                    <label>SMS Notifications</label>
+                    <p>Receive application updates via phone</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-item">
+                <div class="label-group">
+                    <label>Public Profile</label>
+                    <p>Allow employers to find your CV</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button class="btn-save" onclick="alert('Settings Saved Successfully!')">Save All Changes</button>
+    </div>
+
+</body>
+</html>

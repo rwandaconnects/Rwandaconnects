@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Job Connects Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #064e3b; 
+            --accent: #f59e0b;  
+            --bg: #f8fafc;
+            --text: #0f172a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; display: none; }
+
+        /* Navigation */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 5%; background: white; position: fixed; top: 0; left: 0; right: 0; 
+            z-index: 2000; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .logo { display: flex; align-items: center; font-weight: 800; font-size: 1.1rem; color: var(--primary); text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 15px; align-items: center; }
+        nav ul a { text-decoration: none; color: #475569; font-weight: 700; font-size: 0.8rem; }
+        .btn-logout { background: #ef4444; color: white !important; border: none; padding: 7px 14px; border-radius: 50px; text-transform: uppercase; font-size: 0.65rem; font-weight: 800; cursor: pointer; }
+
+        /* Hero */
+        .hero { 
+            text-align: center; padding: 140px 5% 60px; 
+            background: linear-gradient(rgba(6, 78, 59, 0.85), rgba(6, 78, 59, 0.85)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover; background-position: center; color: white;
+        }
+        .role-selector { margin-top: 25px; display: inline-flex; background: rgba(255,255,255,0.15); padding: 5px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); }
+        .role-btn { padding: 10px 20px; border-radius: 50px; border: none; cursor: pointer; font-weight: 800; font-size: 0.8rem; background: transparent; color: white; }
+        .role-btn.active { background: var(--accent); color: var(--primary); }
+
+        /* Content */
+        .main-container { padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #e2e8f0; transition: 0.3s; display: flex; flex-direction: column; }
+        .card-img { height: 160px; width: 100%; object-fit: cover; }
+        .card-body { padding: 25px; flex-grow: 1; }
+        .card-body h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 10px; }
+        .card-body p { color: #64748b; margin-bottom: 20px; font-size: 0.9rem; }
+        .btn-main { display: block; background: var(--primary); color: white; padding: 12px; text-decoration: none; border-radius: 10px; font-weight: 700; text-align: center; margin-top: auto; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+
+        @media (max-width: 768px) { nav ul { gap: 8px; } nav ul a { font-size: 0.7rem; } }
+    </style>
+</head>
+<body id="main-body">
+
+    <nav>
+        <a href="index.html" class="logo"><span>Job Connects</span></a>
+        <ul>
+            <li><a href="dashboard.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><button id="logout-nav-btn" class="btn-logout">Logout</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <p>Welcome back, <span id="user-name">Professional</span></p>
+        <h1 id="hero-title">Job Connects <span>Rwanda</span></h1>
+        <div class="role-selector">
+            <button id="btn-employee" class="role-btn active" onclick="setRole('employee')">Find Work</button>
+            <button id="btn-employer" class="role-btn" onclick="setRole('employer')">Hire Talent</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div id="employee-view" class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=2072&auto=format&fit=crop" class="card-img">
+                <div class="card-body">
+                    <h2>Explore Categories</h2>
+                    <p>Browse by industry: IT, Construction, Healthcare, or Education.</p>
+                    <a href="categories.html" class="btn-main btn-outline">View Job Types</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=2070&auto=format&fit=crop" class="card-img">
+                <div class="card-body">
+                    <h2>Latest Vacancies</h2>
+                    <p>See all currently open positions in Kigali and across Rwanda.</p>
+                    <a href="jobs.html" class="btn-main">Search Jobs</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?q=80&w=1974&auto=format&fit=crop" class="card-img">
+                <div class="card-body">
+                    <h2>Apply Now</h2>
+                    <p>Ready to submit your CV? Click here to start your application.</p>
+                    <a href="apply.html" class="btn-main">Submit Application</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="employer-view" class="grid" style="display: none;">
+            <div class="card">
+                <div class="card-body">
+                    <h2>Post a Vacancy</h2>
+                    <p>List a new opening to find the best talent.</p>
+                    <a href="post-job.html" class="btn-main">Post Job</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h2>Manage Talent</h2>
+                    <p>Review incoming applications and resumes.</p>
+                    <a href="manage-talent.html" class="btn-main">View Applicants</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8jRjTzDqOf-wp_EREY-Cnd4COwk2gHjs",
+            authDomain: "job-connects-186ab.firebaseapp.com",
+            projectId: "job-connects-186ab",
+            storageBucket: "job-connects-186ab.firebasestorage.app",
+            messagingSenderId: "962445793102",
+            appId: "1:962445793102:web:65cb686d13d9c2f517701f"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                const name = user.email.split('@')[0].replace(/[._0-9]/g, ' ');
+                document.getElementById('user-name').innerText = name.charAt(0).toUpperCase() + name.slice(1);
+                document.getElementById('main-body').style.display = 'block';
+            } else { window.location.href = "login.html"; }
+        });
+
+        function setRole(role) {
+            const empView = document.getElementById('employee-view');
+            const bossView = document.getElementById('employer-view');
+            const empBtn = document.getElementById('btn-employee');
+            const bossBtn = document.getElementById('btn-employer');
+            if (role === 'employer') {
+                empView.style.display = 'none'; bossView.style.display = 'grid';
+                bossBtn.classList.add('active'); empBtn.classList.remove('active');
+            } else {
+                empView.style.display = 'grid'; bossView.style.display = 'none';
+                empBtn.classList.add('active'); bossBtn.classList.remove('active');
+            }
+        }
+
+        document.getElementById('logout-nav-btn').onclick = () => {
+            auth.signOut().then(() => { window.location.href = "index.html"; });
+        };
+    </script>
+</body>
+</html>

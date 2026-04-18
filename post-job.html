@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a New Job | Job Connects Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #064e3b; --bg: #f8fafc; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: #0f172a; padding: 100px 5% 50px; }
+        
+        /* Utility classes */
+        .hidden { display: none !important; }
+        
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 24px; border: 1px solid #e2e8f0; }
+        h1 { color: var(--primary); margin-bottom: 30px; font-size: 1.8rem; text-align: center; }
+        
+        .pending-box { text-align: center; padding: 40px; border: 2px dashed #ef4444; border-radius: 20px; color: #b91c1c; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 700; margin-bottom: 8px; color: #475569; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 1rem; }
+        .btn-post { width: 100%; background: var(--primary); color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+        #msg { text-align: center; margin-top: 15px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="loader" style="text-align:center;">Checking your access...</div>
+
+        <div id="lock-screen" class="hidden pending-box">
+            <h2>🔒 Access Denied</h2>
+            <p>Your account is not yet verified by an administrator.</p>
+            <p style="margin-top:10px; font-size: 0.9rem;">Email admin@jobconnects.rw to get approved.</p>
+        </div>
+
+        <div id="post-form-area" class="hidden">
+            <h1>Post a <span>Vacancy</span></h1>
+            <form id="post-job-form">
+                <div class="form-group"><label>Job Title</label><input type="text" id="jobTitle" required></div>
+                <div class="form-group"><label>Company Name</label><input type="text" id="companyName" required></div>
+                <div class="form-group"><label>Category</label>
+                    <select id="category" required>
+                        <option value="tech">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="construction">Construction</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Location</label><input type="text" id="location" required></div>
+                <div class="form-group"><label>Description</label><textarea id="description" rows="4" required></textarea></div>
+                <button type="submit" id="submitBtn" class="btn-post">Publish Job</button>
+            </form>
+            <div id="msg"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8jRjTzDqOf-wp_EREY-Cnd4COwk2gHjs",
+            authDomain: "job-connects-186ab.firebaseapp.com",
+            projectId: "job-connects-186ab",
+            storageBucket: "job-connects-186ab.firebasestorage.app",
+            messagingSenderId: "962445793102",
+            appId: "1:962445793102:web:65cb686d13d9c2f517701f"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        auth.onAuthStateChanged(async (user) => {
+            const loader = document.getElementById('loader');
+            const lock = document.getElementById('lock-screen');
+            const form = document.getElementById('post-form-area');
+
+            if (!user) { window.location.href = "login.html"; return; }
+
+            try {
+                const userDoc = await db.collection("users").doc(user.uid).get();
+                loader.classList.add('hidden');
+                
+                if (userDoc.exists && userDoc.data().isVerified === true) {
+                    form.classList.remove('hidden');
+                } else {
+                    lock.classList.remove('hidden');
+                }
+            } catch (err) {
+                loader.innerText = "Error loading data. Please refresh.";
+            }
+        });
+
+        document.getElementById('post-job-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true; btn.innerText = "Posting...";
+            
+            await db.collection("jobs").add({
+                title: document.getElementById('jobTitle').value,
+                company: document.getElementById('companyName').value,
+                category: document.getElementById('category').value,
+                location: document.getElementById('location').value,
+                description: document.getElementById('description').value,
+                employerId: auth.currentUser.uid,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            window.location.href = "dashboard.html";
+        };
+    </script>
+</body>
+</html>

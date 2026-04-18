@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Jobs | Job Connects Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #064e3b; 
+            --accent: #f59e0b;  
+            --bg: #f8fafc;
+            --text: #0f172a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding-top: 90px; }
+
+        /* Navigation */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 15px 5%; background: white; position: fixed; top: 0; left: 0; right: 0; 
+            z-index: 2000; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .logo { font-weight: 800; color: var(--primary); text-decoration: none; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 5%; }
+        
+        header { margin-bottom: 30px; }
+        header h1 { font-size: 2rem; color: var(--primary); }
+        #category-badge { 
+            display: inline-block; background: var(--accent); color: var(--primary); 
+            padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 800;
+            margin-top: 10px; text-transform: uppercase; display: none;
+        }
+
+        /* Job Card Styling */
+        .job-list { display: flex; flex-direction: column; gap: 15px; margin-bottom: 50px; }
+        
+        .job-card {
+            background: white; border-radius: 15px; padding: 20px;
+            border: 1px solid #e2e8f0; display: flex; justify-content: space-between;
+            align-items: center; transition: 0.3s;
+        }
+        .job-card:hover { border-color: var(--primary); transform: translateX(5px); }
+
+        .job-info h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 5px; }
+        .job-info p { color: #64748b; font-size: 0.85rem; font-weight: 600; }
+        .job-meta { display: flex; gap: 15px; margin-top: 10px; font-size: 0.75rem; color: #94a3b8; }
+
+        .btn-apply {
+            background: var(--primary); color: white; padding: 10px 20px;
+            text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 0.85rem;
+        }
+
+        /* Loading State */
+        #loader { text-align: center; padding: 50px; font-weight: 700; color: var(--primary); }
+
+        @media (max-width: 600px) {
+            .job-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .btn-apply { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="dashboard.html" class="logo">Job Connects</a>
+        <a href="categories.html" style="text-decoration: none; font-weight: 700; color: var(--primary); font-size: 0.8rem;">View Categories</a>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1 id="page-title">Available Jobs</h1>
+            <div id="category-badge"></div>
+        </header>
+
+        <div id="loader">Fetching latest jobs...</div>
+
+        <div id="job-container" class="job-list">
+            </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8jRjTzDqOf-wp_EREY-Cnd4COwk2gHjs",
+            authDomain: "job-connects-186ab.firebaseapp.com",
+            projectId: "job-connects-186ab",
+            storageBucket: "job-connects-186ab.firebasestorage.app",
+            messagingSenderId: "962445793102",
+            appId: "1:962445793102:web:65cb686d13d9c2f517701f"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // 1. Check for Category Filter in URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const categoryFilter = urlParams.get('cat');
+
+        if (categoryFilter) {
+            const badge = document.getElementById('category-badge');
+            badge.innerText = categoryFilter;
+            badge.style.display = 'inline-block';
+        }
+
+        // 2. Fetch Jobs from Firestore
+        async function fetchJobs() {
+            const container = document.getElementById('job-container');
+            const loader = document.getElementById('loader');
+            
+            try {
+                let query = db.collection("jobs");
+
+                // Apply filter if category exists
+                if (categoryFilter) {
+                    query = query.where("category", "==", categoryFilter);
+                }
+
+                const snapshot = await query.orderBy("createdAt", "desc").get();
+                
+                loader.style.display = 'none';
+
+                if (snapshot.empty) {
+                    container.innerHTML = "<p style='text-align:center; color:#64748b;'>No jobs found in this category yet.</p>";
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const job = doc.data();
+                    const html = `
+                        <div class="job-card">
+                            <div class="job-info">
+                                <h3>${job.title}</h3>
+                                <p>${job.company} • ${job.location}</p>
+                                <div class="job-meta">
+                                    <span>💰 ${job.salary || 'Negotiable'}</span>
+                                    <span>🕒 ${job.type || 'Full-time'}</span>
+                                </div>
+                            </div>
+                            <a href="apply.html?jobId=${doc.id}&jobTitle=${encodeURIComponent(job.title)}" class="btn-apply">Apply Now</a>
+                        </div>
+                    `;
+                    container.innerHTML += html;
+                });
+
+            } catch (error) {
+                console.error("Error fetching jobs:", error);
+                loader.innerText = "Failed to load jobs. Please try again.";
+            }
+        }
+
+        fetchJobs();
+    </script>
+</body>
+</html>

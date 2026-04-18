@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Job Connects Rwanda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #064e3b; 
+            --accent: #f59e0b;  
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body { 
+            background: linear-gradient(rgba(6, 78, 59, 0.75), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* --- THE LOGIN CARD --- */
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 480px; 
+            padding: 50px;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .logo-area { margin-bottom: 30px; text-decoration: none; display: inline-block; }
+        .logo-area img { height: 50px; margin-bottom: 10px; border-radius: 8px; }
+        .logo-area h2 { color: var(--primary); font-weight: 800; font-size: 1.5rem; }
+
+        h1 { font-size: 1.8rem; color: var(--text); margin-bottom: 10px; letter-spacing: -0.5px; }
+        p { color: #64748b; margin-bottom: 35px; font-size: 0.95rem; }
+
+        /* --- INPUTS --- */
+        .input-group { text-align: left; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text); font-size: 0.9rem; }
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #f1f5f9;
+            border-radius: 16px;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+        }
+        input:focus { border-color: var(--primary); background: #f0fdf4; }
+
+        /* --- ACTION BUTTON --- */
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover { background: #053e2f; transform: translateY(-2px); }
+        
+        .footer-links { margin-top: 25px; font-size: 0.9rem; color: #64748b; }
+        .footer-links a { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card" id="loginCard">
+        <a href="index.html" class="logo-area">
+            <img src="logo.png" alt="Logo">
+            <h2>Job Connects</h2>
+        </a>
+
+        <h1>Welcome Back</h1>
+        <p>Log in to access your private dashboard.</p>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="name@email.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+        </form>
+
+        <div class="footer-links">
+            New here? <a href="signup.html">Create Account</a>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script>
+        // CONFIG
+        const firebaseConfig = {
+            apiKey: "AIzaSyC8jRjTzDqOf-wp_EREY-Cnd4COwk2gHjs",
+            authDomain: "job-connects-186ab.firebaseapp.com",
+            projectId: "job-connects-186ab",
+            storageBucket: "job-connects-186ab.firebasestorage.app",
+            messagingSenderId: "962445793102",
+            appId: "1:962445793102:web:65cb686d13d9c2f517701f"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        const loginForm = document.getElementById('login-form');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginCard = document.getElementById('loginCard');
+        
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Loading state
+            loginBtn.innerHTML = "Verifying...";
+            loginBtn.disabled = true;
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // SUCCESS FEEDBACK
+                    loginBtn.innerHTML = "Success! Redirecting...";
+                    loginBtn.style.background = "var(--success)";
+                    
+                    // Visual effect
+                    loginCard.style.transform = "scale(0.97)";
+                    loginCard.style.opacity = "0.8";
+
+                    // REDIRECT TO DASHBOARD
+                    setTimeout(() => {
+                        window.location.href = "dashboard.html"; 
+                    }, 1000);
+                })
+                .catch((error) => {
+                    // ERROR FEEDBACK
+                    loginBtn.innerHTML = "Try Again";
+                    loginBtn.style.background = "var(--error)";
+                    loginBtn.disabled = false;
+                    alert("Login failed: " + error.message);
+                });
+        });
+    </script>
+</body>
+</html>
